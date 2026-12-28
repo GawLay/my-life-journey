@@ -305,6 +305,32 @@ html.is-project-entering .project-transition span { opacity: 1; }
 .case-flows__rows h3 { font: 400 clamp(1.5rem, 2.6vw, 2.3rem)/1 var(--display); }
 .case-flows__rows p { color: var(--charcoal-soft); font-size: .9rem; line-height: 1.5; margin-top: auto; }
 
+/* festival looks: one tile per festival, painted in that festival's own palette */
+.case-festivals { padding: var(--section) var(--gutter); }
+.case-festivals__head { display: grid; grid-template-columns: .55fr 1.65fr; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.case-festivals__head h2 { max-width: 18ch; font: 400 clamp(2.4rem, 5vw, 5.2rem)/1.02 var(--display); letter-spacing: -.035em; }
+.case-festivals__head div > p { max-width: 50ch; margin-top: 1.5rem; color: rgba(var(--mist-rgb),.72); font-size: .9rem; }
+.case-festivals__list { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.75rem, 1.4vw, 1.25rem); margin: 0; padding: 0; list-style: none; }
+.case-festivals__art { position: relative; aspect-ratio: 1; overflow: hidden; margin-bottom: 1.1rem; background: linear-gradient(180deg, var(--fest-a), var(--fest-b) 55%, var(--fest-c)); }
+.case-festivals__icon { position: absolute; top: .9rem; left: .9rem; width: 2.6rem; aspect-ratio: 1; overflow: hidden; border-radius: 22%; box-shadow: 0 10px 22px rgba(0, 0, 0, .18); }
+.case-festivals__icon img { display: block; width: 100%; height: 100%; transform: scale(1.5); }
+.case-festivals__scene { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform-origin: bottom; transition: transform 700ms var(--ease); }
+.case-festivals__list li:hover .case-festivals__scene { transform: scale(1.04); }
+.case-festivals__list li > span { font: 500 .6rem/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--case-accent); }
+.case-festivals__list h3 { margin-top: .45rem; font: 400 clamp(1.5rem, 2.2vw, 2rem)/1 var(--display); }
+.case-festivals__list p { margin-top: .5rem; color: rgba(var(--mist-rgb), .62); font-size: .85rem; line-height: 1.5; }
+.case-festivals__note { max-width: 60ch; margin-top: clamp(2rem, 4vw, 3rem); font: 400 .6rem/1.65 var(--mono); letter-spacing: .04em; color: rgba(var(--mist-rgb), .52); }
+@media (max-width: 900px) {
+  .case-festivals__head { grid-template-columns: 1fr; }
+  /* a swipeable rail instead of five squeezed columns */
+  .case-festivals__list { grid-template-columns: repeat(5, minmax(14rem, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+  .case-festivals__list::-webkit-scrollbar { display: none; }
+  .case-festivals__list li { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-festivals__scene { transition: none; }
+}
+
 .case-tech { padding: var(--section) var(--gutter); }
 .case-tech__head { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .case-tech__grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
@@ -382,6 +408,7 @@ html.is-project-entering .project-transition span { opacity: 1; }
 /* dark-glass reading panels — sky blurs through, text stays constant */
 [data-project="aether"] .case-overview,
 [data-project="aether"] .case-flows,
+[data-project="aether"] .case-festivals,
 [data-project="aether"] .case-contribution,
 [data-project="aether"] .case-tech {
   background: rgba(9, 14, 24, .62);

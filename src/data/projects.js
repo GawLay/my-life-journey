@@ -123,6 +123,20 @@ export const projectDetails = {
       ['02', 'Hourly & 7-day', 'A scrolling hour strip and a seven-day range, all on translucent cards that let the sky through.'],
       ['03', 'Places & AI', 'Saved cities and an AI line that turns the raw forecast into a plain, human sentence.'],
     ],
+    // Art lives in the bucket at projects/aether/festivals/<id>-icon.webp and <id>-scene.webp.
+    festivals: {
+      label: 'AETHER / FESTIVAL LOOKS',
+      title: 'Dressed up for the days that matter.',
+      copy: 'In the Flutter app, five festivals each bring their own palette, scene, sky motion and home-screen icon on their days, then step aside. The weather still sets the light underneath, so the forecast never loses to the decoration.',
+      items: [
+        ['new-year', 'New Year', 'Dec 31 – Jan 2', 'Golden lettering and a few fireworks over the temperature.', ['#c6c1f2', '#e3ddfa', '#fbf0dc']],
+        ['thingyan', 'Thingyan', 'Apr 13–17', 'The water festival: padauk in bloom and petals drifting down.', ['#63c6e2', '#abe3ea', '#fff2d2']],
+        ['thadingyut', 'Thadingyut', 'October full moon', 'The festival of lights: candles, a golden pagoda, lanterns after dark.', ['#f0c0c3', '#fbddc3', '#fff1cf']],
+        ['halloween', 'Halloween', 'Oct 24–31', 'A crooked castle, a friendly ghost and glowing pumpkins.', ['#d0c0ee', '#ebd3e2', '#ffd2a6']],
+        ['christmas', 'Christmas', 'Dec 1–26', 'A starlit tree, snowy pines and fairy lights across the sky.', ['#b9dbe4', '#daeded', '#f6faf4']],
+      ],
+      note: 'Thingyan and Thadingyut follow the Myanmar calendar and appear for people who use the app in Burmese, in Myanmar, or on Myanmar time.',
+    },
     tech: [
       ['AGSL SHADERS', 'Per-condition GPU shaders paint sky, droplets and glass directly on the canvas.'],
       ['BATCHED PARTICLES', 'Rain and snow draw as a single drawAtlas call: hundreds of sprites at O(n) cost.'],

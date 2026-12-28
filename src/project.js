@@ -278,6 +278,27 @@ const flowsSection = () => maybe(detail.flows && `
     </div>
   </section>`);
 
+const festivalsSection = () => maybe(detail.festivals && `
+  <section class="case-festivals" aria-labelledby="festivals-title">
+    <header class="case-festivals__head">
+      <p class="case-label">${detail.festivals.label}</p>
+      <div><h2 id="festivals-title">${detail.festivals.title}</h2><p>${detail.festivals.copy}</p></div>
+    </header>
+    <ol class="case-festivals__list">
+      ${detail.festivals.items.map(([id, name, dates, copy, [a, b, c]], i) => `
+        <li style="--fest-a:${a};--fest-b:${b};--fest-c:${c}">
+          <div class="case-festivals__art">
+            <span class="case-festivals__icon"><img src="${MEDIA}/projects/aether/festivals/${id}-icon.webp" alt="${name} app icon" loading="lazy" /></span>
+            <img class="case-festivals__scene" src="${MEDIA}/projects/aether/festivals/${id}-scene.webp" alt="" loading="lazy" />
+          </div>
+          <span>0${i + 1} · ${dates}</span>
+          <h3>${name}</h3>
+          <p>${copy}</p>
+        </li>`).join('')}
+    </ol>
+    <p class="case-festivals__note">${detail.festivals.note}</p>
+  </section>`);
+
 const statementSection = () => `
   <section class="case-statement">
     <p>${detail.flows ? '04' : '03'} / PRINCIPLE</p>
@@ -321,7 +342,7 @@ function render() {
 
   document.getElementById('project-content').innerHTML = [
     heroSection(), overviewSection(), promoSection(), showcaseSection(), flowsSection(),
-    statementSection(), contributionSection(), techSection(), outcomeSection(),
+    festivalsSection(), statementSection(), contributionSection(), techSection(), outcomeSection(),
     navFooter(),
     project.id === 'aether' ? weatherSwitcher() : '',
   ].join('');
@@ -343,10 +364,10 @@ function setupMotion() {
       .from('.case-hero__scroll', { autoAlpha: 0, y: 16, duration: .8 }, .72);
   }
   gsap.to('.case-hero__wash i:first-child', { xPercent: 12, yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.case-hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-  document.querySelectorAll('.case-overview__copy, .case-facts, .case-showcase > header, .case-showcase > :last-child, .case-flows__head, .case-statement blockquote, .case-contribution__head, .case-tech__head, .case-outcome__copy').forEach((element) => {
+  document.querySelectorAll('.case-overview__copy, .case-facts, .case-showcase > header, .case-showcase > :last-child, .case-flows__head, .case-festivals__head, .case-statement blockquote, .case-contribution__head, .case-tech__head, .case-outcome__copy').forEach((element) => {
     gsap.from(element, { autoAlpha: 0, y: 42, duration: 1.05, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 82%' } });
   });
-  document.querySelectorAll('.case-contribution__rows article, .case-flows__rows article, .case-tech__grid article').forEach((element, index) => {
+  document.querySelectorAll('.case-contribution__rows article, .case-flows__rows article, .case-festivals__list li, .case-tech__grid article').forEach((element, index) => {
     gsap.from(element, { autoAlpha: 0, y: 30, duration: .9, delay: (index % 3) * .06, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 88%' } });
   });
 }
