@@ -156,7 +156,7 @@ export const projectDetails = {
         ['DART WRITES THE DAY', 'The app words and colours the next 24 hours as one JSON snapshot, a frame for each hour.'],
         ['KOTLIN DRAWS THE HOUR', 'Native painters pick the right frame, so a widget stays true with the app closed or the phone offline.'],
       ],
-      note: 'Real widget renders with sample weather. Android only, coming after version 1.2.',
+      note: 'Real widget renders with sample weather. Android only, new in version 1.3.',
     },
     tech: [
       ['AGSL SHADERS', 'Per-condition GPU shaders paint sky, droplets and glass directly on the canvas.'],
