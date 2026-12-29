@@ -137,6 +137,27 @@ export const projectDetails = {
       ],
       note: 'Thingyan and Thadingyut follow the Myanmar calendar and appear for people who use the app in Burmese, in Myanmar, or on Myanmar time.',
     },
+    // Renders live in the bucket at projects/aether/widgets/<scene>-<id>.webp, one per page scene.
+    widgets: {
+      label: 'AETHER / HOME SCREEN',
+      title: 'The forecast, before the app opens.',
+      copy: 'Eight Android widgets carry the same sky onto the home screen: colours follow the weather and the hour, and turn festive on festival days. Change the scene on this page and they change with it.',
+      items: [
+        ['weather', 'Weather', 'wide'],
+        ['outfit', 'What to wear', 'wide'],
+        ['chat', 'Aether AI', 'wide'],
+        ['rain', 'Rain', 'wide'],
+        ['cities', 'My cities', 'wide'],
+        ['warning', 'Storm warning', 'wide'],
+        ['sun', 'Sun & UV', 'small'],
+        ['air', 'Air quality', 'small'],
+      ],
+      notes: [
+        ['DART WRITES THE DAY', 'The app words and colours the next 24 hours as one JSON snapshot, a frame for each hour.'],
+        ['KOTLIN DRAWS THE HOUR', 'Native painters pick the right frame, so a widget stays true with the app closed or the phone offline.'],
+      ],
+      note: 'Real widget renders with sample weather. Android only, coming after version 1.2.',
+    },
     tech: [
       ['AGSL SHADERS', 'Per-condition GPU shaders paint sky, droplets and glass directly on the canvas.'],
       ['BATCHED PARTICLES', 'Rain and snow draw as a single drawAtlas call: hundreds of sprites at O(n) cost.'],
