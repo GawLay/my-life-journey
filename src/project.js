@@ -299,6 +299,23 @@ const festivalsSection = () => maybe(detail.festivals && `
     <p class="case-festivals__note">${detail.festivals.note}</p>
   </section>`);
 
+const widgetsSection = () => maybe(detail.widgets && `
+  <section class="case-widgets" aria-labelledby="widgets-title">
+    <header class="case-widgets__head">
+      <p class="case-label">${detail.widgets.label}</p>
+      <div><h2 id="widgets-title">${detail.widgets.title}</h2><p>${detail.widgets.copy}</p></div>
+    </header>
+    <ul class="case-widgets__grid">
+      ${detail.widgets.items.map(([id, name, size]) => `
+        <li class="is-${size}">
+          <img src="${MEDIA}/projects/aether/widgets/${AETHER_INITIAL}-${id}.webp" alt="${name} widget" width="${size === 'wide' ? 716 : 342}" height="342" loading="lazy" data-aether-widget="${id}" />
+          <span>${name}</span>
+        </li>`).join('')}
+      ${detail.widgets.notes.map(([title, copy]) => `<li class="is-note"><h3>${title}</h3><p>${copy}</p></li>`).join('')}
+    </ul>
+    <p class="case-widgets__note">${detail.widgets.note}</p>
+  </section>`);
+
 const statementSection = () => `
   <section class="case-statement">
     <p>${detail.flows ? '04' : '03'} / PRINCIPLE</p>
@@ -342,7 +359,7 @@ function render() {
 
   document.getElementById('project-content').innerHTML = [
     heroSection(), overviewSection(), promoSection(), showcaseSection(), flowsSection(),
-    festivalsSection(), statementSection(), contributionSection(), techSection(), outcomeSection(),
+    festivalsSection(), widgetsSection(), statementSection(), contributionSection(), techSection(), outcomeSection(),
     navFooter(),
     project.id === 'aether' ? weatherSwitcher() : '',
   ].join('');
@@ -364,10 +381,10 @@ function setupMotion() {
       .from('.case-hero__scroll', { autoAlpha: 0, y: 16, duration: .8 }, .72);
   }
   gsap.to('.case-hero__wash i:first-child', { xPercent: 12, yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.case-hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-  document.querySelectorAll('.case-overview__copy, .case-facts, .case-showcase > header, .case-showcase > :last-child, .case-flows__head, .case-festivals__head, .case-statement blockquote, .case-contribution__head, .case-tech__head, .case-outcome__copy').forEach((element) => {
+  document.querySelectorAll('.case-overview__copy, .case-facts, .case-showcase > header, .case-showcase > :last-child, .case-flows__head, .case-festivals__head, .case-widgets__head, .case-statement blockquote, .case-contribution__head, .case-tech__head, .case-outcome__copy').forEach((element) => {
     gsap.from(element, { autoAlpha: 0, y: 42, duration: 1.05, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 82%' } });
   });
-  document.querySelectorAll('.case-contribution__rows article, .case-flows__rows article, .case-festivals__list li, .case-tech__grid article').forEach((element, index) => {
+  document.querySelectorAll('.case-contribution__rows article, .case-flows__rows article, .case-festivals__list li, .case-widgets__grid li, .case-tech__grid article').forEach((element, index) => {
     gsap.from(element, { autoAlpha: 0, y: 30, duration: .9, delay: (index % 3) * .06, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 88%' } });
   });
 }

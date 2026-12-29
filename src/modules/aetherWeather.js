@@ -72,6 +72,7 @@ function easeEnv(env, goal, k) {
 export function initAetherWeather(initial = 'rain', ambient = null) {
   const switcher = document.querySelector('[data-aether-switch]');
   const screen = document.querySelector('[data-aether-screen]');
+  const widgets = document.querySelectorAll('[data-aether-widget]');
   const label = document.querySelector('[data-aether-scene-label]');
   const readout = document.querySelector('[data-aether-readout]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -273,6 +274,7 @@ export function initAetherWeather(initial = 'rain', ambient = null) {
     if (ambient) ambient.setScene(name); // rain/storm play a rain bed, else lo-fi
     document.body.dataset.weather = name;
     if (screen) { screen.src = STATES[name].screen; screen.alt = `Aether Android app in the ${STATES[name].label.toLowerCase()} scene`; }
+    widgets.forEach((img) => { img.src = `${IMG}/widgets/${name}-${img.dataset.aetherWidget}.webp`; });
     if (label) label.textContent = STATES[name].label.toUpperCase();
     if (readout) readout.textContent = STATES[name].label;
     if (switcher) switcher.querySelectorAll('[data-weather]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.weather === name)));

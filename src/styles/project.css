@@ -331,6 +331,28 @@ html.is-project-entering .project-transition span { opacity: 1; }
   .case-festivals__scene { transition: none; }
 }
 
+.case-widgets { padding: var(--section) var(--gutter); }
+.case-widgets__head { display: grid; grid-template-columns: .55fr 1.65fr; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.case-widgets__head h2 { max-width: 18ch; font: 400 clamp(2.4rem, 5vw, 5.2rem)/1.02 var(--display); letter-spacing: -.035em; }
+.case-widgets__head div > p { max-width: 50ch; margin-top: 1.5rem; color: rgba(var(--mist-rgb),.72); font-size: .9rem; }
+.case-widgets__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(1.25rem, 2.4vw, 2.25rem) clamp(.75rem, 1.4vw, 1.25rem); margin: 0; padding: 0; list-style: none; }
+.case-widgets__grid .is-wide, .case-widgets__grid .is-note { grid-column: span 2; }
+.case-widgets__grid img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .28)); }
+.case-widgets__grid li > span, .case-widgets__grid h3 { display: block; font: 500 .6rem/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--case-accent); }
+.case-widgets__grid li > span { margin-top: .9rem; }
+.case-widgets__grid .is-note { padding: clamp(1rem, 3vw, 2.5rem) 0 0 clamp(.5rem, 1.6vw, 1.5rem); }
+.case-widgets__grid .is-note p { max-width: 38ch; margin-top: .7rem; color: rgba(var(--mist-rgb), .72); font-size: .9rem; line-height: 1.55; }
+.case-widgets__note { max-width: 60ch; margin-top: clamp(2rem, 4vw, 3rem); font: 400 .6rem/1.65 var(--mono); letter-spacing: .04em; color: rgba(var(--mist-rgb), .52); }
+@media (max-width: 900px) {
+  .case-widgets__head { grid-template-columns: 1fr; }
+  .case-widgets__grid { grid-template-columns: repeat(4, 1fr); }
+  .case-widgets__grid .is-note { grid-column: span 1; padding: 0; }
+}
+@media (max-width: 600px) {
+  .case-widgets__grid { grid-template-columns: repeat(2, 1fr); }
+  .case-widgets__grid .is-note { grid-column: span 2; }
+}
+
 .case-tech { padding: var(--section) var(--gutter); }
 .case-tech__head { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .case-tech__grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
@@ -409,6 +431,7 @@ html.is-project-entering .project-transition span { opacity: 1; }
 [data-project="aether"] .case-overview,
 [data-project="aether"] .case-flows,
 [data-project="aether"] .case-festivals,
+[data-project="aether"] .case-widgets,
 [data-project="aether"] .case-contribution,
 [data-project="aether"] .case-tech {
   background: rgba(9, 14, 24, .62);
